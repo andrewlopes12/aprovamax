@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>aprovaMax</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="google-site-verification" content="cLPWLqY_zW4u460rHFLBI1kbGpnGZTuksbZfMCvpCEQ" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <button class="menu-btn" onclick="openMenu()">☰</button>
+    <div class="logo">
+      <img src="WhatsApp Image 2025-09-27 at 18.05.41.jpeg" alt="Logo do Curso">
+    </div>
+  </header>
+
+  <!-- Canvas de partículas -->
+  <canvas id="particles"></canvas>
+<section class="hero">
+  <img src="ChatGPT Image 4 de set. de 2025, 20_41_22.png" alt="Aluna feliz" class="hero-img-left">
+  <div class="hero-content">
+    <h1 class="slide-in-left">AprovaMax</h1>
+    <p class="slide-in-right">O AprovaMax tem por missão preparar com qualidade, didática direcionada e preços acessíveis, Psicólogos e Assistentes Sociais, para prestar provas em concursos públicos com edital em comum, primando pelo trato direto com a(o) aluna(o) e a valorização das(os) professoras(es) como pilares.</p>
+    
+    <a href="#cursos" class="hero-btn-red slide-in-bottom">Conheça nossos cursos</a>
+  </div>
+  <img src="ChatGPT Image 4 de set. de 2025, 20_37_05.png" alt="Aluno animado" class="hero-img-right">
+</section>
+
+  <!-- Hero Section -->
+  
+  <!-- Fundo escuro do menu -->
+  <div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+  <!-- Menu lateral -->
+  <div id="sideMenu" class="side-menu">
+    <span class="close-btn" onclick="closeMenu()">&times;</span>
+
+    <!-- Fundadora -->
+    <div class="founder">
+      <img src="eliane.png" alt="Eliane Lopes">
+      <p>Fundador(a): Eliane Lopes</p>
+      
+    </div>
+
+    <a href="https://wa.me/5531983525072" target="_blank">WhatsApp</a>
+    <a href="https://www.instagram.com/cursosaprovapsi" target="_blank">Instagram</a>
+    <a href="mailto:seuemail@gmail.com">E-mail</a>
+  </div>
+
+  <!-- Seção de Cursos -->
+  <section id="cursos" class="courses">
+    <div class="card">
+      <img src="WhatsApp Image 2025-09-27 at 18.14.47.jpeg" alt="Curso 1">
+      <h3>Curso completo-Psicólogo</h3>
+      <strong><p>clique e saiba mais↓</p></strong>
+      <a href="https://go.hotmart.com/E101568218U" target="_blank" class="btn-comprar">Inscreva-se</a>
+    </div>
+
+    <div class="card">
+      <img src="WhatsApp Image 2025-09-27 at 19.24.18.jpeg" alt="Curso 2">
+      <h3>Conhecimentos específicos Psicólogo</h3>
+      <strong><p>clique e saiba mais↓</p></strong>
+      <a href="https://go.hotmart.com/X101629284T" target="_blank" class="btn-comprar">Inscreva-se</a>
+    </div>
+
+    <div class="card">
+      <img src="WhatsApp Image 2025-09-27 at 18.24.57.jpeg" alt="Curso 3">
+      <h3>Conhecimentos específicos Assistente social</h3>
+      <strong><p>clique e saiba mais↓</p></strong>
+      <a href="https://go.hotmart.com/I101630014W" target="_blank" class="btn-comprar">Inscreva-se</a>
+    </div>
+
+    <div class="card">
+      <img src="WhatsApp Image 2025-09-27 at 18.19.07.jpeg" alt="Curso 4">
+      <h3>Todos os cargos (sem conhecimentos específicos)</h3>
+      <strong><p>clique e saiba mais↓</p></strong>
+      <a href="https://go.hotmart.com/T101625275N" target="_blank" class="btn-comprar">Inscreva-se</a>
+    </div>
+
+    <div class="card">
+      <img src="WhatsApp Image 2025-09-27 at 18.24.58.jpeg" alt="Curso 5">
+      <h3>Assistente social <br>(todos os conteúdos do edital)</h3>
+      <strong><p>clique e saiba mais↓</p></strong>
+      <a href="https://go.hotmart.com/R101624499F" target="_blank" class="btn-comprar">Inscreva-se</a>
+    </div>
+  </section>
+
+  <!-- Descrição -->
+  <section class="description-box">
+    <p>
+      Curso preparatório direcionado ao Concurso Público da Secretaria de Saúde de Contagem/MG, 
+      com edital publicado pelo Instituto ACCESS. O Curso será realizado de forma remota, com aulas 
+      expositivas transmitidas ao vivo e online, em dias e horários previamente divulgados. Essas 
+      aulas serão salvas e permanecerão para acesso do(a) aluno(a) inscrito, por 01 ano. Além das aulas, 
+      está previsto um curso de exercícios da banca (Instituto ACCESS) e de outras bancas, com a 
+      disponibilização de caderno de questões.
+    </p>
+  </section>
+
+  <!-- JS: menu + partículas -->
+  <script>
+    // ===== MENU HAMBÚRGUER =====
+    const sideMenu = document.getElementById('sideMenu');
+    const overlay  = document.getElementById('overlay');
+
+    function openMenu() {
+      sideMenu.style.width = '260px';
+      overlay.style.display = 'block';
+      sideMenu.classList.add('open');
+    }
+    function closeMenu() {
+      sideMenu.style.width = '0';
+      overlay.style.display = 'none';
+      sideMenu.classList.remove('open');
+    }
+
+    // ===== PARTÍCULAS NA TELA =====
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    let particlesArray = [];
+
+    function initParticles() {
+      particlesArray = [];
+      const numberOfParticles = Math.max(40, Math.floor((canvas.width * canvas.height) / 12000));
+      for (let i = 0; i < numberOfParticles; i++) {
+        const size = Math.random() * 3 + 1;
+        const x = Math.random() * (canvas.width - size * 2) + size;
+        const y = Math.random() * (canvas.height - size * 2) + size;
+        const directionX = (Math.random() * 0.6) - 0.3;
+        const directionY = (Math.random() * 0.6) - 0.3;
+        particlesArray.push({ x, y, directionX, directionY, size });
+      }
+    }
+
+    function drawParticle(p) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fill();
+    }
+
+    function connectParticles() {
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a + 1; b < particlesArray.length; b++) {
+          const dx = particlesArray[a].x - particlesArray[b].x;
+          const dy = particlesArray[a].y - particlesArray[b].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 120) {
+            ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function updateParticle(p) {
+      if (p.x + p.size > canvas.width || p.x - p.size < 0) p.directionX = -p.directionX;
+      if (p.y + p.size > canvas.height || p.y - p.size < 0) p.directionY = -p.directionY;
+      p.x += p.directionX;
+      p.y += p.directionY;
+      drawParticle(p);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particlesArray.forEach(updateParticle);
+      connectParticles();
+    }
+
+    initParticles();
+    animate();
+    window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+  </script>
+
+</body>
+</html>
+
